@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Health Awareness and Disease Prevention System</title>
+<meta name="claude:search" content="Project website for an AI-based health awareness concept supporting UN Sustainable Development Goal 3, Good Health and Well-Being. Visitors explore general tips on eating, movement, sleep, mental wellness and disease prevention, and tick off a daily habit ring. Bright green and sky-blue look; resembles a student fellowship or NGO health-education site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f9f6;--surface:#fff;--ink:#12372a;--muted:#4a6358;--line:#d3e3da;--accent:#2f7d32;--accent-ink:#fff;--sky:#e3f1f8;--sun:#f2c14e;--ring-track:#d9e8df;
+--head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c16;--surface:#162a21;--ink:#e6f3ec;--muted:#a3bbae;--line:#274134;--accent:#6fcf74;--accent-ink:#0e1c16;--sky:#13303d;--sun:#f2c14e;--ring-track:#27413a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1c16;--surface:#162a21;--ink:#e6f3ec;--muted:#a3bbae;--line:#27413a;--accent:#6fcf74;--accent-ink:#0e1c16;--sky:#13303d;--ring-track:#27413a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:700;margin-bottom:.6rem}
+h3{font-size:1.2rem;font-weight:700;margin-bottom:.35rem}
+p{margin:0 0 1rem;max-width:68ch}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+section{padding:3.5rem 0}
+.lead{color:var(--muted);font-size:1.15rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:1.25rem;align-items:center;overflow-x:auto;white-space:nowrap;padding-top:.7rem;padding-bottom:.7rem}
+nav b{font-family:var(--head);margin-right:auto}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center;padding:3.5rem 0 2.5rem}
+.hero .tag{display:inline-block;background:var(--sky);padding:.25rem .8rem;border-radius:99px;font-weight:600;font-size:.9rem;margin-bottom:1rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;font:inherit;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.ringcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;text-align:center}
+.ringcard h2{font-size:1.3rem}
+.ring{position:relative;width:200px;height:200px;margin:1rem auto}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:16;stroke-linecap:round}
+.ring .track{stroke:var(--ring-track)}
+.ring .bar{stroke:var(--accent);transition:stroke-dashoffset .5s ease}
+.ring .pct{position:absolute;inset:0;display:grid;place-content:center;font:800 2.4rem var(--head)}
+.ring .pct small{font:500 .85rem var(--body);color:var(--muted)}
+.habits{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:.5rem}
+.habits label{display:flex;gap:.7rem;align-items:center;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.habits input{width:1.25rem;height:1.25rem;accent-color:var(--accent)}
+.habits input:checked+span{text-decoration:line-through;color:var(--muted)}
+.fine{font-size:.85rem;color:var(--muted);margin:.8rem 0 0}
+.band{background:var(--sky)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.cols>div{border-top:3px solid var(--accent);padding-top:.8rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}
+.tabs button{font:600 1rem var(--body);padding:.55rem 1.1rem;border-radius:99px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+.panel ul{margin:.5rem 0 0;padding-left:1.2rem}
+.panel li{margin-bottom:.5rem;max-width:68ch}
+.faq details{border-bottom:1px solid var(--line);padding:.9rem 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin:.6rem 0 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.feat div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.feat p{margin:0;color:var(--muted);font-size:.98rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--surface)}
+th,td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:1.2rem 0 0;display:grid;gap:.9rem}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem}
+ol.steps li::before{content:counter(s);display:grid;place-content:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 1rem var(--head)}
+ol.steps b{display:block}
+ol.steps span{color:var(--muted)}
+.safety{border-left:6px solid var(--sun);background:var(--surface);padding:1.2rem 1.4rem;border-radius:0 14px 14px 0}
+.safety p{margin:0}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+footer ul{padding-left:1.2rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring .bar{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Smart Health Awareness</b><a href="#learn">Learn</a><a href="#platform">Platform</a><a href="#why">Why</a><a href="#method">How it was made</a><a href="#impact">Impact</a><a href="#refs">Sources</a></div></nav>
+
+<main>
+<div class="wrap">
+<header class="hero">
+<div>
+<span class="tag">SDG 3 · Good Health and Well-Being</span>
+<h1>Small habits. Better health. Clearer information.</h1>
+<p class="lead" style="margin-top:1rem">An AI-based health awareness and disease prevention concept. It brings food, movement, sleep, mental wellness and prevention basics together in one plain-language place.</p>
+<div class="btns"><a class="btn" href="#learn">Explore health topics</a><a class="btn ghost" href="#platform">See the platform</a></div>
+</div>
+<div class="ringcard">
+<h2>Today’s wellness ring</h2>
+<div class="ring" role="img" aria-label="Daily habit progress"><svg width="200" height="200" viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="84"/><circle class="bar" id="bar" cx="100" cy="100" r="84" stroke-dasharray="527.8" stroke-dashoffset="527.8"/></svg><div class="pct"><span id="pct">0/5</span><small>habits done</small></div></div>
+<ul class="habits" id="habits"></ul>
+<p class="fine">A simple reminder tool. It does not track or send your data anywhere.</p>
+</div>
+</header>
+</div>
+
+<section id="learn"><div class="wrap">
+<h2>Learn the basics</h2>
+<p class="lead">General, educational tips based on public-health guidance. Pick a topic.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+<h3 style="margin-top:2.5rem">Common questions</h3>
+<div class="faq">
+<details><summary>Can this platform tell me what illness I have?</summary><p>No. It shares general education only. It does not diagnose, prescribe treatment or give personal medical decisions. If you are worried about symptoms, speak to a qualified healthcare professional.</p></details>
+<details><summary>What should I do in an emergency?</summary><p>Contact your local emergency services or go to the nearest hospital right away. The platform is not built to handle emergencies.</p></details>
+<details><summary>Where does the information come from?</summary><p>From public-health organisations such as the World Health Organization. AI tools help simplify and draft the wording, and people review it for clarity and reliability.</p></details>
+</div>
+</div></section>
+
+<section id="platform" class="band"><div class="wrap">
+<h2>What the platform offers</h2>
+<p class="lead">Seven sections, each focused on one everyday health topic.</p>
+<div class="feat">
+<div><h3>Health Awareness Assistant</h3><p>Answers general educational questions using reviewed information.</p></div>
+<div><h3>Healthy Eating Guide</h3><p>Explains balanced diets and food groups.</p></div>
+<div><h3>Exercise Guide</h3><p>Suggests age-appropriate physical-activity ideas.</p></div>
+<div><h3>Sleep Awareness</h3><p>Shares tips for a regular sleep routine.</p></div>
+<div><h3>Disease Awareness</h3><p>Explains common conditions and general prevention.</p></div>
+<div><h3>Mental Wellness</h3><p>Introduces relaxation and stress-management techniques.</p></div>
+<div><h3>Healthy Habit Reminders</h3><p>Nudges for movement breaks and consistent sleep.</p></div>
+</div>
+<div class="safety" style="margin-top:2rem"><p><b>Safety note.</b> The platform is for education and awareness. It must not diagnose, prescribe treatment, interpret emergencies or provide personalised medical decisions. Contact qualified healthcare professionals for medical concerns.</p></div>
+</div></section>
+
+<section id="why"><div class="wrap">
+<h2>Why this matters</h2>
+<p class="lead">Busy routines, unhealthy food choices, limited exercise, irregular sleep and stress all affect well-being. Many people lack clear, simple information, so they may overlook prevention or delay seeking medical guidance.</p>
+<div class="cols" style="margin:2rem 0">
+<div><h3>Students</h3><p>Learn about nutrition, exercise, sleep and healthy routines.</p></div>
+<div><h3>Young adults</h3><p>Build healthy habits and learn basic stress management.</p></div>
+<div><h3>Working professionals</h3><p>Find quick wellness information despite busy schedules.</p></div>
+<div><h3>Families</h3><p>Understand general health, hygiene and preventive care.</p></div>
+<div><h3>General public</h3><p>Access clear educational information about well-being.</p></div>
+</div>
+<h3>How it fits alongside existing tools</h3>
+<p>People already use useful apps and sites. This concept fills a different gap: explaining the basics in one place.</p>
+<div class="scroll"><table>
+<tr><th>Platform</th><th>What it does well</th></tr>
+<tr><td>Google Fit</td><td>Activity and fitness tracking</td></tr>
+<tr><td>Apple Health</td><td>Organises health and fitness data from supported sources</td></tr>
+<tr><td>Healthline</td><td>Educational articles on health, conditions and wellness</td></tr>
+<tr><td>MyFitnessPal</td><td>Food, calorie and nutrition tracking</td></tr>
+</table></div>
+<p style="margin-top:1rem">The gaps we aim to fill: some tools focus on tracking over explaining, information can be long or technical for beginners, people may need several platforms for different topics, and some features need a paid plan or compatible device. This concept does not replace medical services or professional advice.</p>
+</div></section>
+
+<section id="method" class="band"><div class="wrap">
+<h2>How the project was made</h2>
+<ol class="steps">
+<li><div><b>Identify the problem</b><span>Spot common awareness needs: nutrition, activity, sleep and stress.</span></div></li>
+<li><div><b>Collect information</b><span>Gather educational material from reliable sources such as public-health organisations.</span></div></li>
+<li><div><b>Review and organise</b><span>Group content into clear topics and check it is understandable and appropriate.</span></div></li>
+<li><div><b>Use AI tools</b><span>Kaggle for dataset exploration; ChatGPT and Gemini for research support, explanations and drafting.</span></div></li>
+<li><div><b>Plan the solution</b><span>Design the sections and the user journey.</span></div></li>
+<li><div><b>Evaluate content</b><span>Review clarity, relevance and reliability, with human checking.</span></div></li>
+</ol>
+<div class="cols" style="margin-top:2.5rem">
+<div><h3>Kaggle</h3><p>Datasets and learning resources for exploring public health-related data and lifestyle patterns.</p></div>
+<div><h3>ChatGPT</h3><p>Explains concepts in simple language and drafts health-awareness messages.</p></div>
+<div><h3>Gemini</h3><p>Supports research, brainstorming and organising nutrition and exercise information.</p></div>
+</div>
+</div></section>
+
+<section id="impact"><div class="wrap">
+<h2>Expected impact</h2>
+<div class="cols" style="margin-top:1.5rem">
+<div><p>Better awareness of physical and mental well-being.</p></div>
+<div><p>Stronger understanding of healthy eating, exercise and sleep.</p></div>
+<div><p>More awareness of common diseases and preventive practices.</p></div>
+<div><p>Encouragement to seek timely professional medical advice.</p></div>
+<div><p>A clearer sense of how AI can support health education.</p></div>
+</div>
+<h3 style="margin-top:2.5rem">Project goal</h3>
+<p>To explore how artificial intelligence can support health awareness and disease-prevention education, and to encourage small, practical steps toward better physical and mental well-being.</p>
+<h3>Future scope</h3>
+<p>The concept could grow into a full website or mobile app with multilingual content, accessible design, verified educational resources, and optional habit tracking and reminders. Any feature that handles personal health information would need strong privacy, security and human oversight.</p>
+</div></section>
+</main>
+
+<footer id="refs"><div class="wrap">
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO: Healthy diet</a></li>
+<li><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity">WHO: Physical activity</a></li>
+<li><a href="https://sdgs.un.org/goals/goal3">United Nations: Sustainable Development Goal 3</a></li>
+<li><a href="https://www.kaggle.com/">Kaggle</a>, <a href="https://chatgpt.com/">ChatGPT</a>, <a href="https://gemini.google.com/">Google Gemini</a></li>
+</ul>
+<p>AI Fellowship project · Bachelor of Accountancy, Finance and Insurance (BAFI) · Academic year 2026–2027<br>Submitted by [Your Name] · [College / Institution Name] · Guided by [Teacher / Mentor Name]</p>
+<p>This site is for education and awareness only and is not medical advice.</p>
+</div></footer>
+
+<script>
+var HABITS=["Move for 30 minutes","Eat fruit and vegetables","Drink enough water","Sleep at a regular time","Take a calm break"];
+var TOPICS={
+"Eating":{t:"Healthy eating",l:["A healthy diet includes plenty of fruit and vegetables. WHO suggests at least 400 g a day.","Choose whole grains, legumes and nuts over highly processed foods.","Limit salt (WHO suggests under 5 g a day, about a teaspoon) and free sugars.","Drink water instead of sugary drinks."]},
+"Movement":{t:"Physical activity",l:["WHO suggests adults aim for 150 to 300 minutes of moderate activity a week.","Children and teenagers benefit from an average of about 60 minutes of activity a day.","Break up long sitting with short movement breaks.","Pick activities you enjoy so the habit lasts. Start small if you are new to exercise."]},
+"Sleep":{t:"Sleep",l:["Most adults do well with around 7 to 9 hours of sleep.","Go to bed and wake up at similar times, even on weekends.","Keep screens away from the last stretch before bed.","Keep your bedroom dark, quiet and comfortable."]},
+"Mind":{t:"Mental wellness",l:["Try slow breathing: breathe in gently, pause, then breathe out for longer than you breathe in.","Take short breaks from study or work, and step outside when you can.","Stay in touch with friends and family.","If stress or low mood lasts or affects daily life, talk to a trusted person or a health professional."]},
+"Prevention":{t:"Disease prevention",l:["Wash hands regularly with soap and clean water.","Stay up to date with vaccines recommended by your local health authority.","Avoid tobacco and limit alcohol.","Go for check-ups and screenings advised for your age, and see a doctor when something worries you."]}};
+var tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
+function show(k){Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.k===k)});
+var d=TOPICS[k];panel.innerHTML="<h3>"+d.t+"</h3><ul>"+d.l.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><p class=\"fine\">General information only. It is not personal medical advice.</p>"}
+Object.keys(TOPICS).forEach(function(k,i){var b=document.createElement("button");b.textContent=k;b.dataset.k=k;b.setAttribute("role","tab");b.onclick=function(){show(k)};tabs.appendChild(b);if(i===0)show(k)});
+var list=document.getElementById("habits"),bar=document.getElementById("bar"),pct=document.getElementById("pct"),C=527.8,done={};
+HABITS.forEach(function(h,i){var li=document.createElement("li");li.innerHTML="<label><input type=\"checkbox\"><span></span></label>";li.querySelector("span").textContent=h;
+li.querySelector("input").onchange=function(e){done[i]=e.target.checked;upd()};list.appendChild(li)});
+function upd(){var n=Object.keys(done).filter(function(k){return done[k]}).length;bar.style.strokeDashoffset=C*(1-n/HABITS.length);pct.textContent=n+"/"+HABITS.length}
+</script>
+</body>
+</html>
